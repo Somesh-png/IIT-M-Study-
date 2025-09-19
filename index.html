@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IITM Study Tracker - Somesh</title>
+    <link rel="icon" type="image/png" href="generated-image.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page active">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <p class="page-subtitle">Week <span id="currentWeek">1</span> of 12 • <span id="currentDate"></span></p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <h3 id="weeklyTarget">0</h3>
+                            <p>Weekly Target</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <h3 id="completedLectures">0</h3>
+                            <p>Lectures Completed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignment Deadlines -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📝 Upcoming Assignment Deadlines</h3>
+                        <p>Your next assignments due</p>
+                    </div>
+                    <div class="card__body">
+                        <div id="upcomingAssignments" class="upcoming-assignments"></div>
+                    </div>
+                </div>
+
+                <!-- Important Academic Dates -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🎯 Important Academic Dates</h3>
+                        <p>Countdown to your next milestones</p>
+                    </div>
+                    <div class="card__body">
+                        <div id="importantDates" class="dates-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Planner Page -->
+            <div id="planner" class="page">
+                <div class="page-header">
+                    <h1>📅 Weekly Planner</h1>
+                    <p class="page-subtitle">Set your weekly lecture targets and view daily breakdown</p>
+                </div>
+
+                <!-- Weekly Input Section -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📝 Set Weekly Targets</h3>
+                        <p>Enter total lectures per subject for this week</p>
+                    </div>
+                    <div class="card__body">
+                        <div id="weeklyInputs" class="weekly-inputs-grid"></div>
+                        <button class="btn btn--primary mt-16" onclick="updateWeeklyTargets()">Update</button>
+                    </div>
+                </div>
+
+                <!-- Daily Requirements -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📋 Daily Requirements</h3>
+                        <p>Based on 5 study days per week</p>
+                    </div>
+                    <div class="card__body">
+                        <div id="dailyRequirements" class="requirements-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Tracker Page -->
+            <div id="tracker" class="page">
+                <div class="page-header">
+                    <h1>✅ Daily Tracker</h1>
+                    <p class="page-subtitle">Mark individual lectures as completed</p>
+                </div>
+
+                <div id="dailyTrackerSubjects" class="tracker-subjects"></div>
+            </div>
+
+            <!-- Assignments Page -->
+            <div id="assignments" class="page">
+                <div class="page-header">
+                    <h1>📝 Assignment Deadlines</h1>
+                    <button class="btn btn--primary" onclick="showAddAssignmentModal()">+ Add Deadline</button>
+                </div>
+
+                <div id="assignmentsList" class="assignments-list"></div>
+            </div>
+
+            <!-- Achievements Page -->
+            <div id="achievements" class="page">
+                <div class="page-header">
+                    <h1>🏆 Achievements</h1>
+                    <p class="page-subtitle">Track your progress and unlock achievements</p>
+                </div>
+
+                <!-- Progress Overview -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🎮 Your Progress</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="gamification-stats">
+                            <div class="gamification-stat">
+                                <h3 id="totalPoints">0</h3>
+                                <p>Total Points</p>
+                            </div>
+                            <div class="gamification-stat">
+                                <h3 id="currentLevel">Bronze</h3>
+                                <p>Current Level</p>
+                            </div>
+                            <div class="gamification-stat">
+                                <h3 id="earnedBadgesCount">0</h3>
+                                <p>Badges Earned</p>
+                            </div>
+                            <div class="gamification-stat">
+                                <h3 id="currentStreak">0</h3>
+                                <p>Study Streak</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badges Grid -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🏅 Achievement Badges</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="badgesGrid" class="badges-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Page -->
+            <div id="calendar" class="page">
+                <div class="page-header">
+                    <h1>📆 Calendar</h1>
+                    <p class="page-subtitle">Access your Google Calendar and important dates</p>
+                </div>
+
+                <!-- Google Calendar Integration -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🔗 Google Calendar Integration</h3>
+                        <p>Access your calendar for class schedules and deadlines</p>
+                    </div>
+                    <div class="card__body">
+                        <div class="calendar-integration">
+                            <p>Click the button below to open your Google Calendar in a new tab. You can view your class schedules, set reminders for assignments, and sync important academic dates.</p>
+                            <button class="btn btn--primary btn--lg calendar-btn" onclick="openGoogleCalendar()">
+                                📅 Open Google Calendar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Important Dates -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📅 Quick Reference - Important Dates</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="calendarDates" class="calendar-dates-list"></div>
+                    </div>
+                </div>
+
+                <!-- Reset Data Section -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>⚠️ Reset Data</h3>
+                        <p>Clear all progress and start fresh</p>
+                    </div>
+                    <div class="card__body">
+                        <p class="reset-warning">This will reset all your progress, completed lectures, assignments, and achievements. This action cannot be undone.</p>
+                        <button class="btn btn--outline btn--warning" onclick="showResetConfirmation()">
+                            🔄 Reset All Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Tab Navigation -->
+        <nav class="bottom-tabs">
+            <a href="#" data-page="dashboard" class="tab-link active">
+                <div class="tab-icon">📊</div>
+                <div class="tab-label">Dashboard</div>
+            </a>
+            <a href="#" data-page="planner" class="tab-link">
+                <div class="tab-icon">📅</div>
+                <div class="tab-label">Weekly Planner</div>
+            </a>
+            <a href="#" data-page="tracker" class="tab-link">
+                <div class="tab-icon">✅</div>
+                <div class="tab-label">Daily Tracker</div>
+            </a>
+            <a href="#" data-page="assignments" class="tab-link">
+                <div class="tab-icon">📝</div>
+                <div class="tab-label">Assignments</div>
+            </a>
+            <a href="#" data-page="achievements" class="tab-link">
+                <div class="tab-icon">🏆</div>
+                <div class="tab-label">Achievements</div>
+            </a>
+            <a href="#" data-page="calendar" class="tab-link">
+                <div class="tab-icon">📆</div>
+                <div class="tab-label">Calendar</div>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Add Assignment Modal -->
+    <div id="addAssignmentModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Assignment Deadline</h3>
+                <button class="modal-close" onclick="hideAddAssignmentModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addAssignmentForm">
+                    <div class="form-group">
+                        <label class="form-label">Assignment</label>
+                        <select class="form-control" id="assignmentNumber" required>
+                            <option value="">Select Assignment</option>
+                            <option value="1">Assignment 1</option>
+                            <option value="2">Assignment 2</option>
+                            <option value="3">Assignment 3</option>
+                            <option value="4">Assignment 4</option>
+                            <option value="5">Assignment 5</option>
+                            <option value="6">Assignment 6</option>
+                            <option value="7">Assignment 7</option>
+                            <option value="8">Assignment 8</option>
+                            <option value="9">Assignment 9</option>
+                            <option value="10">Assignment 10</option>
+                            <option value="11">Assignment 11</option>
+                            <option value="12">Assignment 12</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <select class="form-control" id="assignmentSubject" required>
+                            <option value="">Select Subject</option>
+                            <option value="Statistics for Data Science I">Statistics for Data Science I</option>
+                            <option value="Mathematics for Data Science I">Mathematics for Data Science I</option>
+                            <option value="Computational Thinking">Computational Thinking</option>
+                            <option value="English I">English I</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deadline Date</label>
+                        <input type="date" class="form-control" id="assignmentDeadline" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--outline" onclick="hideAddAssignmentModal()">Cancel</button>
+                <button class="btn btn--primary" onclick="addAssignmentDeadline()">Add Deadline</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="resetConfirmationModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚠️ Confirm Reset</h3>
+                <button class="modal-close" onclick="hideResetConfirmation()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to reset all data? This will permanently delete:</p>
+                <ul>
+                    <li>All completed lectures progress</li>
+                    <li>All assignment deadlines</li>
+                    <li>All weekly targets</li>
+                    <li>All achievement progress</li>
+                    <li>Points and streaks</li>
+                </ul>
+                <p><strong>This action cannot be undone.</strong></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--outline" onclick="hideResetConfirmation()">Cancel</button>
+                <button class="btn btn--primary btn--warning" onclick="resetAllData()">Reset All Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="successNotification" class="notification hidden">
+        <span id="successMessage">Updated successfully!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
